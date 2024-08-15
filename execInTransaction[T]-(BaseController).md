@@ -9,7 +9,7 @@
 > 
     @Post()
     @HttpCode(HttpStatus.OK)
-    async getChtoTo(
+    async createTwoUsers(
       @Body() createTwoUsersDto: CreateTwoUsersDto,
     ): Promise<Computer> {
       return this.execInTransaction<void>(async queryRunner => {
@@ -28,16 +28,17 @@
 > 
 * Выполнение транзакции с ошибкой
 > 
-    async createTwoUsers(
-        createUserDto1: CreateUserDto,
-        createUserDto2: CreateUserDto,
-        options: ITransactionOptions = {},
-    ): Promise<void> {
-        return this.execInTransaction<void>(async queryRunner => {
-            await this.createUser(createUserDto1, { queryRunner });
-            throw new BadRequestException();
-            await this.createUser(createUserDto2, { queryRunner });
-        }, options);
+    @Post()
+    @HttpCode(HttpStatus.OK)
+    async createTwousers(
+      @Body() createTwoUsersDto: CreateTwoUsersDto,
+    ): Promise<Computer> {
+      return this.execInTransaction<void>(async queryRunner => {
+        const { createuserDto1, createuserDto2 } = createTwoUsersDto;
+        await this.userService.createUser(createUserDto1, { queryRunner });
+        throw new BadRequestException();
+        await this.userService.createUser(createUserDto2, { queryRunner });
+      });
     }
 > 
 * SQL
