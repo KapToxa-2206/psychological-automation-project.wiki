@@ -10,11 +10,13 @@
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
 ### Пример
-`async createUser(
+`
+async createUser(
         createUserDto: CreateUserDto,
         options: ITransactionOptions = {},
     ): Promise<User> {
         return this.execInTransaction<User>(async queryRunner => {
             return await queryRunner.manager.save(User, CreateUserDto);
         }, options);
-    }`
+    }
+`
