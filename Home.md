@@ -1,4 +1,6 @@
 Welcome to the psychological-automation-project wiki!
 # Схема базы данных:
-[Схема базы данных](https://github.com/TsarAnton/psychological-automation-project/wiki/%D0%A1%D1%85%D0%B5%D0%BC%D0%B0-%D0%B1%D0%B0%D0%B7%D1%8B-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)
-
+# Схема БД:
+[Схема БД](https://lucid.app/lucidchart/bf056a53-f57f-44bd-8110-28313b3bcff2/view)
+# Пример заполнения данных БД:
+[Пример заполнения БД](https://lucid.app/lucidchart/10cc6d34-94cd-4c05-8f99-400608678a1a/view)
