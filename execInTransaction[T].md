@@ -8,12 +8,12 @@
 ### Пример
 * Метод, создающий сущность типа User.
 `
-> async createUser(
-> > createUserDto: CreateUserDto,
-> > options: ITransactionOptions = {},
-> ): Promise<User> {
-> > return this.execInTransaction<User>(async queryRunner => {
-> > > return await queryRunner.manager.save(User, CreateUserDto);
-> > }, options);
-> }
+* async createUser(
+* * createUserDto: CreateUserDto,
+* * options: ITransactionOptions = {},
+* ): Promise<User> {
+* * return this.execInTransaction<User>(async queryRunner => {
+* * * return await queryRunner.manager.save(User, CreateUserDto);
+* * }, options);
+* }
 `
