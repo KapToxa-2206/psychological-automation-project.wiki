@@ -19,4 +19,5 @@
             return await queryRunner.manager.save(User, CreateUserDto);
         }, options);
     }
+
 * SQL
