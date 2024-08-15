@@ -44,7 +44,7 @@
 > 
     START TRANSACTION
     INSERT INTO users VALUES (1, "login1", "password1");
-    INSERT INTO users VALUES (1, "login2", "password2");
+    INSERT INTO users VALUES (2, "login2", "password2");
     COMMIT TRANSACTION 
 > 
 * Выполнение транзакции с ошибкой
