@@ -9,40 +9,12 @@
 * options: [ITransactionOptions](https://github.com/TsarAnton/psychological-automation-project/wiki/ITransactionOptions);
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
-`
-protected async execInTransaction<T>(
-        method: ControllerMethod<T>
-    ): Promise<T> {
-		const queryRunner = this.dataSource.createQueryRunner();
-
-		try {
-			await queryRunner.connect();
-			await queryRunner.startTransaction();
-
-			const result = await method(queryRunner);
-
-			await queryRunner.commitTransaction();
-
-			return result;
-		} catch (error) {
-			if (queryRunner.isTransactionActive) {
-				await queryRunner.rollbackTransaction();
-			}
-
-			if (error instanceof HttpException) {
-				throw error;
-			} else {
-				const internalServerError = {
-					...new InternalServerErrorException(error.message),
-					stack: error.stack,
-				};
-
-				throw internalServerError;
-			}
-		} finally {
-			if (queryRunner.isTransactionActive) {
-				await queryRunner.release();
-			}
-		}
-	}
-`
+### Пример
+`async createUser(
+        createUserDto: CreateUserDto,
+        options: ITransactionOptions = {},
+    ): Promise<User> {
+        return this.execInTransaction<User>(async queryRunner => {
+            return await queryRunner.manager.save(User, CreateUserDto);
+        }, options);
+    }`
