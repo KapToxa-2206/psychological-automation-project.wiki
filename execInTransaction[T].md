@@ -23,7 +23,7 @@
 > 
 * SQL
 > 
-START TRANSACTION
-INSERT INTO "users" VALUES (1, "login", "password");
-COMMIT TRANSACTION 
+    START TRANSACTION
+    INSERT INTO "users" VALUES (1, "login", "password");
+    COMMIT TRANSACTION 
 > 
