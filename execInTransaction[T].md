@@ -10,15 +10,6 @@
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
 ### Пример
-`
-@Injectable()
-export class PrikolService extends BaseService  {
-	constructor(
-        protected dataSource: DataSource,
-    ) {
-        super(dataSource);
-    }
-
 	async doSomething(
         id: number,
         options: ITransactionOptions = {},
@@ -47,5 +38,3 @@ export class PrikolService extends BaseService  {
             return await queryRunner.manager.save(User, CreateUserDto);
         }, options);
     }
-}
-`
