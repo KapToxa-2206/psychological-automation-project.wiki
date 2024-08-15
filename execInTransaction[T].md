@@ -11,6 +11,7 @@
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
 ### Пример
 `
+В
 async createUser(
     createUserDto: CreateUserDto,
     options: ITransactionOptions = {},
@@ -19,4 +20,5 @@ async createUser(
         return await queryRunner.manager.save(User, CreateUserDto);
     }, options);
 }
+В
 `
