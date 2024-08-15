@@ -5,35 +5,19 @@
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
 ### Пример
-* Создание одного пользователя в отдельной транзакции
-> 
-    async createUser(
-        createUserDto: CreateUserDto,
-        options: ITransactionOptions = {},
-    ): Promise<User> {
-        return this.execInTransaction<User>(async queryRunner => {
-            return await queryRunner.manager.save(User, CreateUserDto);
-        }, options);
-    }
-> 
-* SQL
-> 
-    START TRANSACTION
-    INSERT INTO users VALUES (1, "login", "password");
-    COMMIT TRANSACTION 
-> 
 * Создание двух пользователей в одной транзакции
 > 
-    async createTwoUsers(
-        createUserDto1: CreateUserDto,
-        createUserDto2: CreateUserDto,
-        options: ITransactionOptions = {},
-    ): Promise<void> {
-        return this.execInTransaction<void>(async queryRunner => {
-            await this.createUser(createUserDto1, { queryRunner });
-            await this.createUser(createUserDto2, { queryRunner });
-        }, options);
-    }
+  @Post()
+  @HttpCode(HttpStatus.OK)
+  async getChtoTo(
+    @Body() createTwoUsersDto: CreateTwoUsersDto,
+  ): Promise<Computer> {
+    return this.execInTransaction<void>(async queryRunner => {
+      const { createuserDto1, createuserDto2 } = createTwoUsersDto;
+      await this.userService.createUser(createUserDto1, { queryRunner });
+      await this.userService.createUser(createUserDto2, { queryRunner });
+    });
+  }
 > 
 * SQL
 > 
