@@ -7,6 +7,8 @@
 * Promise<T>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
 ### Пример
 * Метод, создающий сущность типа User.
+
+***
 async createUser(
     createUserDto: CreateUserDto,
     options: ITransactionOptions = {},
