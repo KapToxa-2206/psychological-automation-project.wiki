@@ -1,5 +1,5 @@
 ### Описание
-[Generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) функция, которая принимает один параметр: queryRunner - транзакция, в которой будет выполнено тело функции.
+Тип, описывающий [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) функцию, которая принимает один параметр: queryRunner - транзакция, в которой будет выполнено тело функции.
 ### Параметры
 * queryRunner: [QueryRunner](https://orkhan.gitbook.io/typeorm/docs/query-runner);
 ### Возвращаемое значение
