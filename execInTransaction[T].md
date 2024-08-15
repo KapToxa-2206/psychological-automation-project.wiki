@@ -10,6 +10,7 @@
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
 ### Пример
+* Создает одного пользователя в отдельной транзакции
     async createUser(
         createUserDto: CreateUserDto,
         options: ITransactionOptions = {},
@@ -18,3 +19,4 @@
             return await queryRunner.manager.save(User, CreateUserDto);
         }, options);
     }
+* SQL
