@@ -7,17 +7,17 @@
 ### Пример
 * Создание двух пользователей в одной транзакции
 > 
-  @Post()
-  @HttpCode(HttpStatus.OK)
-  async getChtoTo(
-    @Body() createTwoUsersDto: CreateTwoUsersDto,
-  ): Promise<Computer> {
-    return this.execInTransaction<void>(async queryRunner => {
-      const { createuserDto1, createuserDto2 } = createTwoUsersDto;
-      await this.userService.createUser(createUserDto1, { queryRunner });
-      await this.userService.createUser(createUserDto2, { queryRunner });
-    });
-  }
+    @Post()
+    @HttpCode(HttpStatus.OK)
+    async getChtoTo(
+      @Body() createTwoUsersDto: CreateTwoUsersDto,
+    ): Promise<Computer> {
+      return this.execInTransaction<void>(async queryRunner => {
+        const { createuserDto1, createuserDto2 } = createTwoUsersDto;
+        await this.userService.createUser(createUserDto1, { queryRunner });
+        await this.userService.createUser(createUserDto2, { queryRunner });
+      });
+    }
 > 
 * SQL
 > 
