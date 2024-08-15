@@ -11,14 +11,41 @@
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) тип данных;
 ### Пример
 `
-В
-async createUser(
-    createUserDto: CreateUserDto,
-    options: ITransactionOptions = {},
-): Promise<User> {
-    return this.execInTransaction<User>(async queryRunner => {
-        return await queryRunner.manager.save(User, CreateUserDto);
-    }, options);
+@Injectable()
+export class PrikolService extends BaseService  {
+	constructor(
+        protected dataSource: DataSource,
+    ) {
+        super(dataSource);
+    }
+
+	async doSomething(
+        id: number,
+        options: ITransactionOptions = {},
+    ): Promise<Computer> {
+        return this.execInTransaction<Computer>(async queryRunner => {
+            let newComputer = new Computer();
+            newComputer.name = "sissy2";
+            newComputer.ipAddress = "sissy2";
+            newComputer.macAddress = "sissy2";
+
+            if (!options.queryRunner) {
+				await queryRunner.commitTransaction();
+			}
+            
+            return await queryRunner.manager.save(Computer, newComputer);
+        }, options);
+    }
+
+    async
+
+    async createUser(
+        createUserDto: CreateUserDto,
+        options: ITransactionOptions = {},
+    ): Promise<User> {
+        return this.execInTransaction<User>(async queryRunner => {
+            return await queryRunner.manager.save(User, CreateUserDto);
+        }, options);
+    }
 }
-В
 `
