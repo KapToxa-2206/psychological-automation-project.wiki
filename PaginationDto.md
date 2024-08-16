@@ -1,6 +1,7 @@
 ### Описание
 Класс, описывающий параметры пагинации получаемых данных. Содержит 2 поля: page - номер страницы, size - размер страницы.
 ### Свойства
-* 
-> page: number;
+* page: number;
+> Валидация: IsNotEmpty, IsInt, Min(0), Type(() => Number)
 * size: number
+> Валидация: IsNotEmpty, IsInt, Min(1), Max(50), Type(() => Number)
