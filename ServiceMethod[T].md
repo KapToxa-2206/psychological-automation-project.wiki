@@ -11,7 +11,15 @@
         queryRunner: QueryRunner,
     ): Promise<User> {
         return queryRunner.manager.findOneBy(User, {
-            id: 1
+            id: 1,
         });
+    }
+> 
+* Использование функции findUser в методе [execInTransaction\<User\>](https://github.com/TsarAnton/psychological-automation-project/wiki/execInTransaction%5BT%5D-(BaseService))
+> 
+   async findUserInTransaction(
+        options: ITransactionOptions = {},
+    ): Promise<User> {
+        return this.execInTransaction<User>(this.findUser, options);
     }
 > 
