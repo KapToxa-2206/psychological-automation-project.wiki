@@ -20,3 +20,17 @@
 > 
     http://localhost:3000/users?pagination[page]=2&pagination[size]=20
 > 
+* URL строка с неверной пагинацией
+> 
+    http://localhost:3000/computers?pagination[size]=100&pagination[page]=2
+> 
+* HTTP BadRequest error
+> 
+    {
+        "statusCode": 400,
+        "message": [
+            "pagination.size must not be greater than 50"
+        ],
+        "error": "Bad Request"
+    }
+> 
