@@ -6,7 +6,7 @@
 * size: number
 > Валидация: IsNotEmpty, IsInt, Min(1), Max(50), Type(() => Number)
 ### Пример
-* Использование в query parameters
+* Использование PaginationDto в query parameters
 > 
     @Get()
     @HttpCode(HttpStatus.OK)
@@ -18,5 +18,5 @@
 > 
 * URL строка
 > 
-http://localhost:3000/users?pagination[page]=2&pagination[size]=20
+    http://localhost:3000/users?pagination[page]=2&pagination[size]=20
 > 
