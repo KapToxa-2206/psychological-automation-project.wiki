@@ -5,7 +5,7 @@
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) функцию тип данных.
 ### Пример
-* Пример функции типа ServiceMethod<\User>\
+* Пример функции типа ServiceMethod\<User\>
 >
     async findUser(
         queryRunner: QueryRunner,
