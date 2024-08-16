@@ -4,3 +4,14 @@
 * queryRunner: [QueryRunner](https://orkhan.gitbook.io/typeorm/docs/query-runner);
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) функцию тип данных.
+### Пример
+* Пример функции типа ServiceMethod<\User>\
+>
+    async findUser(
+        queryRunner: QueryRunner,
+    ): Promise<User> {
+        return queryRunner.manager.findOneBy(User, {
+            id: 1
+        });
+    }
+> 
