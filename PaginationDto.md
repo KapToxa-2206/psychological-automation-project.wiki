@@ -16,7 +16,7 @@
       return this.userService.readAll(paginationDto);
     }
 > 
-* URL строка
+* URL строка с запросом
 > 
     http://localhost:3000/users?pagination[page]=2&pagination[size]=20
 > 
