@@ -5,3 +5,18 @@
 > Валидация: IsNotEmpty, IsInt, Min(0), Type(() => Number)
 * size: number
 > Валидация: IsNotEmpty, IsInt, Min(1), Max(50), Type(() => Number)
+### Пример
+* Использование в query parameters
+> 
+    @Get()
+    @HttpCode(HttpStatus.OK)
+    async getUsers(
+      @Query() paginationDto: PaginationDto,
+    ): Promise<User[]> {
+      return this.userService.readAll(paginationDto);
+    }
+> 
+* URL строка
+> 
+http://localhost:3000/users?pagination[page]=2&pagination[size]=20
+> 
