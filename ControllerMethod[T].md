@@ -5,7 +5,7 @@
 ### Возвращаемое значение
 * Promise\<T\>, где T - переданный в [generic](https://www.typescriptlang.org/docs/handbook/2/generics.html) функцию тип данных.
 ### Пример
-* Пример функции типа ControllerMethod<\User\>
+* Пример функции типа ControllerMethod\<User\>
 >
     @Get()
     @HttpCode(HttpStatus.OK)
