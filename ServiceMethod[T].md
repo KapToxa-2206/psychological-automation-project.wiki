@@ -15,7 +15,7 @@
         });
     }
 > 
-* Использование функции findUser в методе [execInTransaction\<User\>](https://github.com/TsarAnton/psychological-automation-project/wiki/execInTransaction%5BT%5D-(BaseService))
+* Использование функции findUser в качестве первого параметра метода [execInTransaction\<User\>](https://github.com/TsarAnton/psychological-automation-project/wiki/execInTransaction%5BT%5D-(BaseService))
 > 
     async findUserInTransaction(
         options: ITransactionOptions = {},
