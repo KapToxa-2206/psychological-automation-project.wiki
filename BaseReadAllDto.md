@@ -7,8 +7,8 @@
 > Валидация: IsOptional, IsObject, ValidateNested, Type(() => SortingDto);
 ### Пример
 * Использование BaseReadAllDto в query parameters
-> 
 `
+> 
     @Get()
     @HttpCode(HttpStatus.OK)
     async getUsers(
@@ -16,5 +16,5 @@
     ): Promise<User[]> {
       return this.userService.readAll(readAllDto);
     }
-`
 > 
+`
