@@ -18,6 +18,6 @@
     @Get()
     @HttpCode(HttpStatus.OK)
     async getUserInTransaction(): Promise<User> {
-      return this.execInTransaction(this.getUser);
+      return this.execInTransaction<User>(this.getUser);
     }
 > 
