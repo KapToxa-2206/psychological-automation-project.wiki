@@ -10,7 +10,7 @@
     @Get()
     @HttpCode(HttpStatus.OK)
     async getUser(): Promise<User> {
-      return await this.prikolService.findUser();
+      return await this.userService.findUser();
     }
 > 
 * Использование функции getUser в качестве параметра метода [execInTransaction\<User\>](https://github.com/TsarAnton/psychological-automation-project/wiki/execInTransaction%5BT%5D-(BaseController))
